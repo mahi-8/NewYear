@@ -1,0 +1,6 @@
+{
+  "name": "Bye Bye 2026 · Welcome 2027",
+  "description": "An interactive cinematic New Year scrapbook and 3D memory book to reflect on 2026, share a laugh, and welcome 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,372 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #101B2B;
+  --color-midnight-deep: #080E18;
+  --color-charcoal: #0A0A0C;
+  --color-paper: #F5EFDF;
+  --color-paper-warm: #EDE3CC;
+  --color-paper-edge: #DFD2B4;
+  --color-ink: #27201A;
+  --color-ink-soft: #5A4B3C;
+  --color-gold: #D9B879;
+  --color-gold-bright: #F0D69A;
+  --color-gold-deep: #A68240;
+  --color-rose: #D9A6A0;
+  --color-rose-deep: #B57B74;
+  --color-brown-soft: #8A7355;
+
+  --font-display: "Playfair Display", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", "Brush Script MT", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #080E18;
+    color: #F5EFDF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse 110% 70% at 50% 0%, #172740 0%, #101B2B 42%, #0A0F1A 78%, #070A0F 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Ensure crisp accessible focus rings everywhere */
+  :focus-visible {
+    outline: 2px solid #D9B879;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgba(217, 184, 121, 0.35);
+    color: #F5EFDF;
+  }
+}
+
+/* Tactile warm cream paper surface with subtle fiber grain */
+.paper-surface {
+  background-color: #F5EFDF;
+  background-image:
+    radial-gradient(ellipse at 25% 15%, rgba(255, 252, 244, 0.72) 0%, rgba(245, 239, 223, 0) 60%),
+    radial-gradient(ellipse at 80% 85%, rgba(208, 191, 156, 0.28) 0%, rgba(245, 239, 223, 0) 58%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.048'/%3E%3C/svg%3E");
+  color: #27201A;
+}
+
+.paper-surface-alt {
+  background-color: #F2EAD7;
+  background-image:
+    radial-gradient(ellipse at 70% 18%, rgba(255, 252, 244, 0.65) 0%, rgba(242, 234, 215, 0) 62%),
+    radial-gradient(ellipse at 18% 85%, rgba(196, 177, 138, 0.26) 0%, rgba(242, 234, 215, 0) 58%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+  color: #27201A;
+}
+
+/* Ruled notebook lines for handwritten inputs */
+.ruled-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(138, 115, 85, 0.28) 35px,
+    rgba(138, 115, 85, 0.28) 36px
+  );
+  background-position: 0 12px;
+  line-height: 36px;
+}
+
+/* Subtle dot-grid paper accent */
+.dot-paper {
+  background-image: radial-gradient(rgba(138, 115, 85, 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Cloth-bound navy hardcover frame */
+.book-cover-frame {
+  background:
+    linear-gradient(135deg, #1b283d 0%, #101928 45%, #0c1320 100%);
+  box-shadow:
+    0 32px 70px -18px rgba(0, 0, 0, 0.78),
+    0 12px 26px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(217, 184, 121, 0.35),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(217, 184, 121, 0.32);
+}
+
+/* Realistic fanned page edges on left and right of open spread */
+.page-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    #cfc2a3 0px,
+    #f3ecda 2px,
+    #e5dac0 3px,
+    #f5efdf 4px
+  );
+}
+
+.page-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    #cfc2a3 0px,
+    #f3ecda 2px,
+    #e5dac0 3px,
+    #f5efdf 4px
+  );
+}
+
+/* Center spine shadow gradients */
+.gutter-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(39, 32, 26, 0.28) 0%,
+    rgba(39, 32, 26, 0.14) 5%,
+    rgba(39, 32, 26, 0.04) 14%,
+    transparent 26%
+  );
+}
+
+.gutter-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(39, 32, 26, 0.26) 0%,
+    rgba(39, 32, 26, 0.12) 5%,
+    rgba(39, 32, 26, 0.03) 14%,
+    transparent 26%
+  );
+}
+
+/* 3D book flipping architecture */
+.book-stage-3d {
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+}
+
+.book-spread-3d {
+  transform-style: preserve-3d;
+}
+
+.book-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.92s cubic-bezier(0.645, 0.045, 0.355, 1);
+  will-change: transform;
+}
+
+.book-leaf-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.book-leaf-back {
+  transform: rotateY(180deg);
+}
+
+/* Dynamic sheen & shadow during page curl */
+.leaf-curl-shade-front {
+  background: linear-gradient(
+    to right,
+    rgba(30, 22, 14, 0.22) 0%,
+    rgba(255, 250, 238, 0.18) 28%,
+    rgba(30, 22, 14, 0.04) 68%,
+    rgba(30, 22, 14, 0.18) 100%
+  );
+  transition: opacity 0.46s ease;
+}
+
+.leaf-curl-shade-back {
+  background: linear-gradient(
+    to left,
+    rgba(30, 22, 14, 0.22) 0%,
+    rgba(255, 250, 238, 0.16) 30%,
+    rgba(30, 22, 14, 0.04) 70%,
+    rgba(30, 22, 14, 0.16) 100%
+  );
+  transition: opacity 0.46s ease;
+}
+
+/* Mobile single-page book turn */
+.mobile-book-stage {
+  perspective: 1600px;
+  perspective-origin: 18% 50%;
+}
+
+.mobile-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1),
+    opacity 0.72s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Premium antique gold button */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #E8CB8B 0%, #D9B879 42%, #BC954F 100%);
+  color: #16110A;
+  box-shadow:
+    0 12px 28px -8px rgba(217, 184, 121, 0.48),
+    0 2px 0 rgba(255, 245, 215, 0.5) inset,
+    0 -2px 0 rgba(112, 82, 30, 0.35) inset;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease, filter 200ms ease;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 250, 232, 0.55) 48%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 36px -8px rgba(217, 184, 121, 0.62),
+    0 2px 0 rgba(255, 245, 215, 0.65) inset,
+    0 -2px 0 rgba(112, 82, 30, 0.35) inset;
+  filter: brightness(1.04);
+}
+
+.btn-gold:hover::after {
+  transform: translateX(130%);
+}
+
+.btn-gold:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+/* Die-cut scrapbook sticker shadow */
+.sticker-shadow {
+  filter:
+    drop-shadow(0 2px 3px rgba(39, 32, 26, 0.18))
+    drop-shadow(0 6px 12px rgba(20, 15, 10, 0.14));
+}
+
+/* Vintage sticky note */
+.sticky-note-cream {
+  background: linear-gradient(160deg, #FBF3DC 0%, #F2E4BE 100%);
+  box-shadow:
+    0 10px 22px -8px rgba(8, 10, 16, 0.48),
+    0 2px 4px rgba(8, 10, 16, 0.18);
+  color: #2E241B;
+}
+
+.sticky-note-rose {
+  background: linear-gradient(160deg, #F7DFDC 0%, #EBC7C2 100%);
+  box-shadow:
+    0 10px 22px -8px rgba(8, 10, 16, 0.44),
+    0 2px 4px rgba(8, 10, 16, 0.16);
+  color: #362220;
+}
+
+.sticky-note-gold {
+  background: linear-gradient(160deg, #F8E8BA 0%, #EBD392 100%);
+  box-shadow:
+    0 10px 22px -8px rgba(8, 10, 16, 0.46),
+    0 2px 4px rgba(8, 10, 16, 0.16);
+  color: #2C2111;
+}
+
+/* Floating gentle idle drift */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--tilt, -2deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--tilt, -2deg) + 1.2deg));
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 7.5s ease-in-out infinite;
+}
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gold-foil {
+  background: linear-gradient(125deg, #F6E4B8 0%, #D9B879 35%, #FCECC4 55%, #C49B54 85%, #F2D79A 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 8s ease-in-out infinite;
+}
+
+/* Clean custom scrollbar inside mobile scrollable page body */
+.paper-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.paper-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.paper-scroll::-webkit-scrollbar-thumb {
+  background: rgba(138, 115, 85, 0.28);
+  border-radius: 999px;
+}
+
+/* Respect reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  .book-leaf,
+  .mobile-leaf {
+    transition-duration: 0.2s !important;
+  }
+
+  .animate-float-slow,
+  .text-gold-foil {
+    animation: none !important;
+  }
+
+  .btn-gold::after {
+    display: none;
+  }
+}
+
+/* Utility classes for fluid scrapbook headings */
+.heading-hero-bye {
+  font-size: clamp(2.1rem, 6.2vw, 4.75rem);
+  line-height: 1.02;
+}
+
+.heading-hero-year {
+  font-size: clamp(3.75rem, 13.5vw, 9.25rem);
+  line-height: 0.9;
+}
+
+.heading-page-title {
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  line-height: 1.18;
+}
